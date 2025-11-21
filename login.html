@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>body { display: flex; align-items: center; justify-content: center; }</style>
+</head>
+<body>
+    <div class="auth-card p-5" style="width: 100%; max-width: 900px;">
+        
+        <div class="text-center mb-4">
+            <h3 class="fw-bold" style="color: #0524d1d8;"><b>تسجيل الدخول</b></h3>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <input type="text" name="username" class="form-control" placeholder="اسم المستخدم" required>
+            </div>
+            <div class="mb-4">
+                <input type="password" name="password" class="form-control" placeholder="كلمة المرور" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">دخول</button>
+        </form>
+
+        <div class="mt-4 text-center">
+            <a href="/register" class="text-decoration-none small text-muted">حساب جديد</a>
+        </div>
+    </div>
+</body>
+</html>

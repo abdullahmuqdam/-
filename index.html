@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ملفاتي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <nav class="navbar mb-5">
+        <div class="container">
+            <span class="navbar-brand"><i class="fas fa-cloud ms-2"></i>MyCloud</span>
+            <div class="d-flex align-items-center gap-2">
+                <span class="fw-bold small text-muted ms-2">{{ name }}</span>
+                
+                <button type="button" class="btn btn-sm btn-light rounded-circle shadow-sm text-danger" 
+                        style="width: 35px; height: 35px;" 
+                        title="حذف الحساب"
+                        data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                    <i class="fas fa-user-times"></i>
+                </button>
+
+                <a href="/logout" class="btn btn-sm btn-light rounded-circle shadow-sm text-dark" 
+                   style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;"
+                   title="تسجيل خروج">
+                    <i class="fas fa-power-off"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-cloud-arrow-up upload-icon"></i>
+                        
+                        <h5 class="fw-bold mb-1">رفع ملفات</h5>
+                        <p class="text-muted small mb-0">اضغط هنا للاختيار</p>
+                        <input type="file" name="file" id="fileInput" style="display: none;" onchange="this.form.submit()">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+                <h6 class="fw-bold text-muted m-0">الملفات المحفوظة</h6>
+                <span class="badge bg-light text-primary rounded-pill border">{{ files|length }}</span>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>الملف</th>
+                            <th>الحجم</th>
+                            <th>التاريخ</th>
+                            <th class="text-center">خيارات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for file in files %}
+                        <tr class="file-row">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <span class="fw-bold text-dark me-3">{{ file['filename'] }}</span>
+                                </div>
+                            </td>
+                            <td class="text-muted small">{{ (file['size'] / 1024)|round(1) }} KB</td>
+                            <td class="text-muted small">{{ file['uploaded_at'] }}</td>
+                            <td class="text-center">
+                                <a href="{{ url_for('download_file', filename=file['filename']) }}" class="btn btn-sm btn-light text-primary ms-1 rounded-3 shadow-sm">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                                <a href="{{ url_for('delete_file', file_id=file['id']) }}" class="btn btn-sm btn-light text-danger rounded-3 shadow-sm" onclick="return confirm('حذف؟')">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+                                <p class="text-muted small">لا توجد ملفات حالياً</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold text-danger">حذف الحساب نهائياً </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="/delete_account" method="POST">
+                    <div class="modal-body">
+                        <p class="text-muted small mb-3">
+                            للأمان، يرجى تأكيد هويتك قبل المتابعة. <br>
+                            <span class="text-danger fw-bold">تنبيه: هذا الإجراء لا يمكن التراجع عنه "سيتم حذف الحساب نهائياً".</span>
+                        </p>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">أعد كتابة اسم المستخدم</label>
+                            <input type="text" name="confirm_username" class="form-control bg-light border-0" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">كلمة المرور الحالية</label>
+                            <input type="password" name="confirm_password" class="form-control bg-light border-0" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">إلغاء</button>
+                        <button type="submit" class="btn btn-danger rounded-pill px-4">تأكيد الحذف</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #ff0000 0%, #000000 100%);
+    --hover-gradient: linear-gradient(135deg, #000000 0%, #ff0000 100%);
+    --bg-color: #f1f5f0;
+    --text-dark: #000000;
+    --card-radius: 50px;
+}
+
+body {
+    font-family: 'Almarai', sans-serif;
+    background-color: var(--bg-color);
+    /* خلفية هادئة جداً */
+    background-image: linear-gradient(120deg, #36407f 0%, #5172a964 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+/* الكروت */
+.card, .auth-card {
+    background: #ffffff;
+    border: none;
+    padding: 700px 700px;
+    border-radius: var(--card-radius);
+    box-shadow: 0 20px 60px rgb(0, 0, 0); /* ظل أزرق خفيف */
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* الأزرار */
+.btn-primary {
+    background-image: var(--primary-gradient);
+    border: none;
+    border-radius: 12px;
+    color: rgb(255, 255, 255);
+    padding: 10px 30px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgb(0, 0, 0);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-image: var(--hover-gradient);
+    box-shadow: 0 6px 20px rgb(0, 0, 0);
+    transform: scale(1.02);
+}
+
+/* حقول الإدخال */
+.form-control {
+    background: #717177b2;
+    border: 2px solid #f11304;
+    border-radius: 12px;
+    padding: 12px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    background: #717177b2;
+    border-color: #07dc32;
+    box-shadow: 0 0 0 4px rgba(24, 117, 55, 0);
+}
+
+/* منطقة الرفع */
+.upload-zone {
+    border: 2px dashed #f81100;
+    background-color: rgba(159, 57, 39, 0.558);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-zone:hover {
+    background-color: rgba(0, 245, 41, 0.527);
+    border-color: #1efe00;
+}
+
+.upload-icon {
+    font-size: 5rem; 
+    display: block;
+    margin: 0 auto 15px auto;
+    
+    background: linear-gradient(180deg, #60efff 0%, #0061ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    filter: drop-shadow(0 10px 10px rgba(0, 97, 255, 0.2));
+    
+    animation: floatCloud 3s ease-in-out infinite;
+}
+
+@keyframes floatCloud {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px); 
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.upload-zone:hover .upload-icon {
+    filter: drop-shadow(0 15px 20px rgba(0, 97, 255, 0.4)); 
+    transform: scale(1.1); 
+}
+
+/* الجدول */
+.table thead th {
+    border: none;
+    color: #000000;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.file-row {
+    transition: background 0.2s;
+}
+
+.file-row:hover {
+    background-color: #fdfdfd; /* تمييز الصف عند المرور عليه */
+}
+
+/* أيقونة الملف */
+.icon-box {
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #000701 0%, #e60206 100%);
+    color: #1976d2;
+    margin-left: 15px;
+}
+
+/* الناف بار */
+.navbar {
+    background: white !important;
+    box-shadow: 0 2px 15px rgb(24, 37, 219);
+    border-radius: 0 0 25px 25px;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: #0061ff !important;
+    font-size: 1.4rem;
+}
+
+/* --- تنسيقات نافذة حذف الحساب (Modal Styles) --- */
+
+/* خلفية النافذة (تعتيم مع ضبابية) */
+.modal-backdrop {
+    background-color: rgba(20, 30, 50, 0.6); /* لون كحلي شفاف */
+    backdrop-filter: blur(5px); /* تأثير الزجاج الضبابي */
+}
+
+/* جسم النافذة */
+.modal-content {
+    border: none;
+    border-radius: 24px; /* زوايا دائرية كبيرة */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* رأس النافذة */
+.modal-header {
+    border-bottom: 1px solid #f0f2f5;
+    padding: 20px 25px;
+    background-color: #fff;
+}
+
+.modal-title {
+    font-family: 'Almarai', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* محتوى النافذة */
+.modal-body {
+    padding: 25px;
+    background-color: #fff;
+}
+
+/* حقول الإدخال داخل النافذة */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #ff6b6b; /* لون أحمر فاتح عند الكتابة */
+    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+}
+
+/* زر الإلغاء */
+.btn-light {
+    background-color: #f1f3f5;
+    border: none;
+    color: #495057;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-light:hover {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+/* زر الحذف (تدرج أحمر جميل) */
+.btn-danger {
+    background-image: linear-gradient(135deg, #ff6b6b 0%, #fa5252 100%);
+    border: none;
+    box-shadow: 0 4px 15px rgba(250, 82, 82, 0.3);
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.btn-danger:hover {
+    background-image: linear-gradient(135deg, #fa5252 0%, #ff6b6b 100%);
+    box-shadow: 0 6px 20px rgba(250, 82, 82, 0.5);
+    transform: translateY(-2px);
+}
+
+/* تحسين شكل زر الإغلاق (X) */
+.btn-close {
+    background-color: #f8f9fa;
+    border-radius: 50%;
+    padding: 10px;
+    background-size: 10px;
+    transition: all 0.2s;
+}
+
+.btn-close:hover {
+    background-color: #ffe3e3; /* خلفية حمراء باهتة جداً عند اللمس */
+}
